@@ -1,7 +1,7 @@
 > **本仓库是社区维护分支（fork）。** 原始项目：[zhtx2024/dsh-pdf](https://github.com/zhtx2024/dsh-pdf)（MIT），作者 @zhtx2026。
 > 上游 0.1.1 自 2026-08 起没有新提交，[issue #5](https://github.com/zhtx2024/dsh-pdf/issues/5) 记录的加载失败至今未修，因此单独维护本分支。
 >
-> **相对上游 0.1.1 的改动（0.1.2）**
+> **相对上游 0.1.1 的改动（0.1.2 / 0.1.3）**
 >
 > 1. **修复 hoisted 布局下加载失败**：不再写死 `PKG_ROOT/node_modules/pdfjs-dist`，改用 `createRequire(import.meta.url).resolve()`，兼容 pnpm hoisted / 隔离 / 嵌套依赖。DSH profile 默认 `nodeLinker: hoisted`，旧版必然 `ERR_MODULE_NOT_FOUND`。
 > 2. **修复系统字体注册**：`GlobalFonts.registerFromPath()` 返回的是 boolean，旧代码对它 `for..of` 抛 TypeError 被 catch 吞掉，导致 `REGISTERED` 在任何平台**始终为空**（Windows 上因为字体名恰好系统自带，所以看不出来）。现在从 `GlobalFonts.families` 读真实 family 名。
@@ -12,6 +12,8 @@
 > ```sh
 > dsh plugin --profile web add github:362132718/dsh-pdf-plus
 > ```
+>
+> 4. **解析失败回落 pdfjs**：自研解析器抛 `no pages found (unsupported page tree)`（上游 issue #3）或解不出文字时，改用 pdfjs 取字；渲染同理。pdfTeX/LaTeX 这类未内嵌标准 14 字体的 PDF 因此可以正常读取。
 >
 > 上游基于 `pdfjs-dist@4.10.38` + `@napi-rs/canvas@0.1.68`，本分支未改动依赖版本。
 

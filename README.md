@@ -1,11 +1,13 @@
 > **Community-maintained fork.** Upstream: [zhtx2024/dsh-pdf](https://github.com/zhtx2024/dsh-pdf) (MIT).
 > Upstream 0.1.1 has had no commits since 2026-08 and its [issue #5](https://github.com/zhtx2024/dsh-pdf/issues/5) is still open.
 >
-> **Changes in 0.1.2**
+> **Changes in 0.1.2 / 0.1.3**
 >
 > 1. Resolve `pdfjs-dist` through `createRequire(...).resolve()` instead of a hard-coded `PKG_ROOT/node_modules` path, so pnpm hoisted / isolated / nested layouts all work (a DSH profile defaults to `nodeLinker: hoisted`, where the old code always failed with `ERR_MODULE_NOT_FOUND`).
 > 2. Fix system-font registration: `GlobalFonts.registerFromPath()` returns a boolean, and iterating it threw, so the registered-family set was always empty on every platform.
 > 3. Add Linux / macOS font paths plus directory fallback, and map CJK families to Noto CJK, AR PL UMing/UKai, WenQuanYi, and friends.
+>
+> 4. Fall back to pdfjs when the built-in parser throws `no pages found (unsupported page tree)` (upstream issue #3) or extracts nothing, and the same for rendering — so pdfTeX/LaTeX PDFs with non-embedded base-14 fonts now work.
 >
 > Install: `dsh plugin --profile web add github:362132718/dsh-pdf-plus`
 

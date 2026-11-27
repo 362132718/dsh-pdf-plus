@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3 — 2026-11-27
+
+- **解析失败回落 pdfjs**：`extractText()` 在自研解析器抛错（`no pages found (unsupported page tree)`，上游 issue #3）或取不到任何文字时改用 pdfjs；`renderPage()` 在 auto 模式下的 sysfont 渲染失败时同样回落 pdfjs。pdfTeX/LaTeX 这类未内嵌标准 14 字体的 PDF 由此可正常取字（实测 libtasn1.pdf 189 字符、shared-mime-info-spec.pdf 1401 字符）。
+- 自研解析器仍是未内嵌字体 PDF 的首选路径，行为不变。
+
 ## 0.1.2 — 2026-11-27
 
 社区维护分支的首个版本，基于上游 `@zhtx2026/dsh-pdf@0.1.1`。
