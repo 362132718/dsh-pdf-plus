@@ -10,7 +10,7 @@
 > 安装：
 >
 > ```sh
-> dsh plugin --profile web add github:362132718/dsh-pdf-fork
+> dsh plugin --profile web add github:362132718/dsh-pdf-plus
 > ```
 >
 > 上游基于 `pdfjs-dist@4.10.38` + `@napi-rs/canvas@0.1.68`，本分支未改动依赖版本。

@@ -1,5 +1,5 @@
 {
-  "name": "dsh-pdf-fork",
+  "name": "dsh-pdf-plus",
   "description": "DSH PDF 解析插件（社区维护分支）：为 agent 提供 pdf_info / pdf_extract_text / pdf_render_page 三个工具。基于 pdfjs-dist + @napi-rs/canvas。修复上游 0.1.1 的 hoisted 布局加载失败与跨平台系统字体缺失；对未内嵌字体的 PDF（如嘉立创EDA导出）自动改用系统字体渲染文字。",
   "version": "0.1.2",
   "type": "module",
@@ -39,15 +39,15 @@
     "pdfjs",
     "plugin",
     "agent-tool",
-    "dsh-pdf-fork"
+    "dsh-pdf-plus"
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/362132718/dsh-pdf-fork.git"
+    "url": "git+https://github.com/362132718/dsh-pdf-plus.git"
   },
   "license": "MIT",
-  "homepage": "https://github.com/362132718/dsh-pdf-fork",
+  "homepage": "https://github.com/362132718/dsh-pdf-plus",
   "bugs": {
-    "url": "https://github.com/362132718/dsh-pdf-fork/issues"
+    "url": "https://github.com/362132718/dsh-pdf-plus/issues"
   }
 }

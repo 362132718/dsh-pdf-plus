@@ -7,7 +7,7 @@
 > 2. Fix system-font registration: `GlobalFonts.registerFromPath()` returns a boolean, and iterating it threw, so the registered-family set was always empty on every platform.
 > 3. Add Linux / macOS font paths plus directory fallback, and map CJK families to Noto CJK, AR PL UMing/UKai, WenQuanYi, and friends.
 >
-> Install: `dsh plugin --profile web add github:362132718/dsh-pdf-fork`
+> Install: `dsh plugin --profile web add github:362132718/dsh-pdf-plus`
 
 # @zhtx2026/dsh-pdf
 
